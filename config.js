@@ -12,5 +12,5 @@ window.MOTORPOOL_APP_URL = 'https://script.google.com/macros/s/AKfycbxIcacTIpziL
 // At the switch set MOTORPOOL_USE_NEW to true: from then on everybody gets the
 // new server (?server=old still opens the old one).
 // ─────────────────────────────────────────────────────────────────────
-window.MOTORPOOL_NEW_URL = 'https://mekaniko.35-240-145-129.sslip.io/exec';
+window.MOTORPOOL_NEW_URL = 'https://mekaniko.srv.2ctechsystems.com/exec';
 window.MOTORPOOL_USE_NEW = false;
