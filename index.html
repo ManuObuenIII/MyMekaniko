@@ -97,6 +97,9 @@
   var frame = $('app'), loaded = false, slowTimer;
   var url = String(window.MOTORPOOL_APP_URL || '').trim();
   var ok = /^https:\/\/script\.google\.com\/.+\/exec(\?.*)?$/.test(url);
+  // The 2C server on Google Cloud (config.js): ?server=new tries it, MOTORPOOL_USE_NEW makes it the one for everybody.
+  var newUrl = String(window.MOTORPOOL_NEW_URL || '').trim(), pick = /[?&]server=(new|old)(&|$)/.exec(location.search);
+  if (/^https:\/\/[a-z0-9.-]+\/exec$/.test(newUrl) && (pick ? pick[1] === 'new' : window.MOTORPOOL_USE_NEW === true)) { url = newUrl; ok = true; }
 
   function show(id) { ['loading', 'offline', 'setup'].forEach(function (s) { $(s).hidden = s !== id; }); }
 
@@ -106,7 +109,8 @@
     show('loading'); $('slow').hidden = true;
     clearTimeout(slowTimer); slowTimer = setTimeout(function () { $('slow').hidden = false; }, 9000);
     // Pass along anything after ? (for example single sign-on links from the other systems)
-    var q = location.search ? (url.indexOf('?') < 0 ? '?' : '&') + location.search.slice(1) : '';
+    var rest = location.search.slice(1).split('&').filter(function (p) { return p && !/^server=(new|old)$/.test(p); }).join('&');
+    var q = rest ? (url.indexOf('?') < 0 ? '?' : '&') + rest : '';
     frame.src = url + q;
   }
   frame.addEventListener('load', function () {
